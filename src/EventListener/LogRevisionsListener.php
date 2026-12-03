@@ -315,7 +315,7 @@ class LogRevisionsListener implements EventSubscriber
                 continue;
             }
 
-            $this->extraUpdates[spl_object_hash($entity)] = $entity;
+            $this->extraUpdates[spl_object_id($entity)] = $entity;
         }
 
         foreach ($uow->getScheduledEntityUpdates() as $entity) {
@@ -323,7 +323,7 @@ class LogRevisionsListener implements EventSubscriber
                 continue;
             }
 
-            $this->extraUpdates[spl_object_hash($entity)] = $entity;
+            $this->extraUpdates[spl_object_id($entity)] = $entity;
         }
     }
 
